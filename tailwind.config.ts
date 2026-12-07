@@ -3,6 +3,13 @@ import type { Config } from "tailwindcss";
 export default {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
+          screens: {
+            sm: "9999px",
+            md: "9999px",
+            lg: "9999px",
+            xl: "9999px",
+            "2xl": "9999px",
+          },
     extend: {
       colors: {
         utama: "#0F766E", lembut: "#CCFBF1", aksen: "#2563EB", latar: "#F8FAFC",

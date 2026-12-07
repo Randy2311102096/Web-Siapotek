@@ -146,7 +146,7 @@ export async function buatPembelian(input: BuatPembelianInput): Promise<Hasil> {
           if (stokLama === 0 || existing.hargaBeli !== null) {
             const hargaRata = stokLama === 0
               ? item.hargaBeli
-              : Number((BigInt(stokLama) * BigInt(existing.hargaBeli!) + BigInt(item.jumlah) * BigInt(item.hargaBeli) + BigInt(batch.stok) / 2n) / BigInt(batch.stok));
+              : Number((BigInt(stokLama) * BigInt(existing.hargaBeli!) + BigInt(item.jumlah) * BigInt(item.hargaBeli) + BigInt(batch.stok) / BigInt(2)) / BigInt(batch.stok));
             if (!Number.isSafeInteger(hargaRata) || hargaRata < 0 || hargaRata > MAX_INT) throw new Error("Harga rata-rata batch di luar batas nominal yang didukung.");
             await tx.batch.update({ where: { id: batch.id }, data: { hargaBeli: hargaRata } });
           }
