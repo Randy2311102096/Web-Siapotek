@@ -36,3 +36,4 @@ pnpm-debug.log*
 # SQLite databases and backups
 prisma/*.db*
 prisma/*.sqlite*
+.neon
